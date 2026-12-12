@@ -1,13 +1,27 @@
 # Pycrafters website
 
-Static site: open `index.html` in a browser or upload the folder to any host (Netlify, Vercel, GitHub Pages, cPanel).
+Vite-powered static website.
+
+## Local development
+
+```sh
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build`; Vite writes it to `dist/`.
+
+## Vercel deployment
+
+Import this repository in Vercel and use the repository root as the project root. Vercel should detect Vite automatically; the build command is `npm run build` and the output directory is `dist`.
 
 ## Structure
 - `index.html` — all page content (hero, about, services, why, work, process, FAQ, footer)
 - `css/styles.css` — all styles (footer colour `#00555A` is set at the end of the file)
 - `js/main.js` — menu, animations, work-section scroll slider, WhatsApp links
-- `assets/images/` — the four project images
+- `assets/images/` — the logo and project/hero images
 - `404.html`, `robots.txt`, `sitemap.xml` — replace `YOUR-DOMAIN.com` with your real domain
+- `package.json` — Vite scripts and development dependency
 
 ## Edit
 - WhatsApp number: search `918959277086` in `index.html` and `js/main.js`
