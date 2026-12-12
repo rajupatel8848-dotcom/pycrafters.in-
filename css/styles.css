@@ -219,3 +219,19 @@ body.intro-lock header,body.intro-lock .wfab{opacity:0;pointer-events:none;trans
 /* flat (phones / reduced motion) */
 #hero.flat{height:100vh}#hero.flat .t1,#hero.flat .hint{display:none}#hero.flat .world{opacity:.22}
 #hero.flat .t2{left:6vw;right:6vw;align-items:center;text-align:center;opacity:1;pointer-events:auto}#hero.flat .t2>*{opacity:1!important;transform:none!important}
+@media(max-width:760px){
+ #hero:not(.flat){height:360vh;height:360svh}
+ .hst{height:100vh;height:100svh}
+ #hero:not(.flat) .cd{will-change:transform;border-radius:8px}
+ #hero:not(.flat) .t1h{position:absolute;top:calc(10vh + env(safe-area-inset-top,0px));left:5vw;right:5vw;font-size:clamp(1.75rem,8vw,2.4rem);text-align:center}
+ #hero:not(.flat) .t1h span{position:static;display:block;top:auto;left:auto;right:auto;text-align:center}
+ #hero:not(.flat) .t1 p{left:8vw;right:8vw;max-width:none;font-size:.8rem;text-align:center}
+ #hero:not(.flat) .pl{top:calc(10vh + 6.3rem)}
+ #hero:not(.flat) .pr{top:calc(10vh + 9.5rem)}
+ #hero:not(.flat) .t2{left:7vw;right:7vw;top:50%;align-items:center;text-align:center}
+ #hero:not(.flat) .t2 h2{font-size:clamp(2rem,8vw,2.6rem)}
+ #hero:not(.flat) .t2 p{font-size:.9rem;margin:16px 0 22px}
+ #hero:not(.flat) .b2{justify-content:center;gap:10px}
+ #hero:not(.flat) .hst .btn{padding:12px 18px;font-size:13px}
+ #hero:not(.flat) .hint{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
