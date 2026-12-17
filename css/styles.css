@@ -127,6 +127,29 @@ header,header.s{background:#00555A;border-bottom:1px solid #ffffff22;backdrop-fi
 .tm h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin-bottom:8px}
 .tm ul{list-style:none;margin:0;padding:0}.tm li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--ln);font:600 1rem var(--s)}
 .tm li span{font-size:12px;color:var(--mu);text-align:right}
+.team-layout{display:grid;grid-template-columns:1fr;gap:0;align-items:start;min-width:0;width:100%;overflow:visible}
+.tm .team-list{min-width:0}
+.team-list li{display:block;padding:0}
+.team-list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);font:600 1rem var(--s);text-align:left;cursor:pointer;transition:color .25s}
+.team-list button span,.team-list button small{transition:color .25s,transform .25s;min-width:0}
+.team-list button span{white-space:nowrap}
+.team-list button small{font:400 12px var(--m);color:var(--mu);text-align:right}
+.team-list button:hover span,.team-list button:focus-visible span,.team-list button.active span{color:var(--o);transform:translateX(4px)}
+.team-list button:focus-visible{outline:2px solid var(--o);outline-offset:4px;border-radius:3px}
+.team-profile{position:relative;width:100%;height:0;min-height:0;display:flex;align-items:center;gap:18px;overflow:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:height .38s ease,margin .38s ease,opacity .38s ease,transform .38s ease}
+.team-profile.visible{height:188px;margin:10px 0 6px;opacity:1;transform:translateY(0);pointer-events:auto}
+.team-profile.exiting{height:0;margin:0;opacity:0;transform:translateY(-6px)}
+.team-photo{width:150px;aspect-ratio:4/5;flex:none;border-radius:16px;overflow:hidden;background:#edeae3;display:grid;place-items:center;color:var(--o);font:700 2rem var(--s)}
+.team-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.team-profile-copy{min-width:0}
+.team-profile-copy small{display:block;margin-bottom:6px;color:var(--o);font:400 11.5px var(--m);text-transform:uppercase;letter-spacing:.08em}
+.team-profile-copy h3{font-size:1.55rem;line-height:1.05;margin-bottom:8px}
+.team-profile-copy p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.55}
+@media(max-width:760px){
+ .cy{width:100%;min-height:1.1em;line-height:1.05;overflow:hidden}
+ .team-layout{grid-template-columns:1fr;gap:0}.team-profile.visible{height:188px;animation:teamProfileIn .38s ease}.team-profile.exiting{height:0}.team-photo{width:112px}.team-list button small{max-width:128px}.team-profile-copy h3{font-size:1.35rem}
+ @keyframes teamProfileIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
 /* faq tagline */
 .tagl{margin:44px 0 0;padding-left:18px;border-left:3px solid var(--o);font:700 clamp(1.6rem,2.8vw,2.3rem)/1.15 var(--s);letter-spacing:-.03em}.tagl em{color:var(--o)}
 /* why marquee */
@@ -222,12 +245,13 @@ body.intro-lock header,body.intro-lock .wfab{opacity:0;pointer-events:none;trans
 @media(max-width:760px){
  #hero:not(.flat){height:360vh;height:360svh}
  .hst{height:100vh;height:100svh}
+ #hero .t2{left:50%!important;right:auto!important;width:min(88vw,620px);transform:translate(-50%,-50%);padding:22px 18px 24px;border:1px solid #ffffffcc;border-radius:24px;background:rgba(245,244,240,.82);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);box-shadow:0 18px 50px rgba(13,20,34,.18)}
  #hero:not(.flat) .cd{will-change:transform;border-radius:8px}
  #hero:not(.flat) .t1h{position:absolute;top:calc(10vh + env(safe-area-inset-top,0px));left:5vw;right:5vw;font-size:clamp(1.75rem,8vw,2.4rem);text-align:center}
  #hero:not(.flat) .t1h span{position:static;display:block;top:auto;left:auto;right:auto;text-align:center}
  #hero:not(.flat) .t1 p{left:8vw;right:8vw;max-width:none;font-size:.8rem;text-align:center}
- #hero:not(.flat) .pl{top:calc(10vh + 6.3rem)}
- #hero:not(.flat) .pr{top:calc(10vh + 9.5rem)}
+ #hero:not(.flat) .pl{top:calc(10vh + 7.1rem)}
+ #hero:not(.flat) .pr{top:calc(10vh + 12.1rem)}
  #hero:not(.flat) .t2{left:7vw;right:7vw;top:50%;align-items:center;text-align:center}
  #hero:not(.flat) .t2 h2{font-size:clamp(2rem,8vw,2.6rem)}
  #hero:not(.flat) .t2 p{font-size:.9rem;margin:16px 0 22px}
