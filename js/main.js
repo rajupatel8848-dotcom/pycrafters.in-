@@ -1,10 +1,10 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TEAM=[
- {id:"nishant",name:"Nishant Barman",role:"Full Stack Developer",bio:"Builds complete digital experiences by connecting thoughtful interfaces with reliable back-end systems.",image:"assets/images/team/nishant-barman.png"},
- {id:"vedant",name:"Vedant Yadav",role:"Full Stack Developer",bio:"Develops scalable web solutions with a focus on clean architecture, performance, and practical usability.",image:"assets/images/team/vedant-yadav.png"},
- {id:"madhur",name:"Madhur Patel",role:"Backend Developer",bio:"Creates secure, dependable server-side systems and integrations that keep business applications running smoothly.",image:"assets/images/team/madhur-patel.png"},
- {id:"aditya",name:"Aditya Patel",role:"Frontend Developer",bio:"Transforms ideas into polished, responsive interfaces with an emphasis on speed and refined interaction.",image:"assets/images/team/aditya-patel.png"},
- {id:"anurag",name:"Anurag Yadav",role:"UI/UX Designer",bio:"Shapes clear, intuitive product experiences through purposeful layouts, visual systems, and user-centered design.",image:"assets/images/team/anurag-yadav.png"}
+ {id:"nishant",name:"Nishant Barman",role:"Full Stack Developer",bio:"Builds complete digital experiences by connecting thoughtful interfaces with reliable back-end systems.",image:new URL("../assets/images/team/nishant-barman.png",import.meta.url).href},
+ {id:"vedant",name:"Vedant Yadav",role:"Full Stack Developer",bio:"Develops scalable web solutions with a focus on clean architecture, performance, and practical usability.",image:new URL("../assets/images/team/vedant-yadav.png",import.meta.url).href},
+ {id:"madhur",name:"Madhur Patel",role:"Backend Developer",bio:"Creates secure, dependable server-side systems and integrations that keep business applications running smoothly.",image:new URL("../assets/images/team/madhur-patel.png",import.meta.url).href},
+ {id:"aditya",name:"Aditya Patel",role:"Frontend Developer",bio:"Transforms ideas into polished, responsive interfaces with an emphasis on speed and refined interaction.",image:new URL("../assets/images/team/aditya-patel.png",import.meta.url).href},
+ {id:"anurag",name:"Anurag Yadav",role:"UI/UX Designer",bio:"Shapes clear, intuitive product experiences through purposeful layouts, visual systems, and user-centered design.",image:new URL("../assets/images/team/anurag-yadav.png",import.meta.url).href}
 ];
 const teamProfile=$("#team-profile"),teamButtons=$$("[data-team]");
 let pinnedTeam=null,profileTimer=null;
