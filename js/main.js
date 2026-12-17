@@ -6,36 +6,42 @@ const TEAM=[
  {id:"aditya",name:"Aditya Patel",role:"Frontend Developer",bio:"Transforms ideas into polished, responsive interfaces with an emphasis on speed and refined interaction.",image:new URL("../assets/images/team/aditya-patel.png",import.meta.url).href},
  {id:"anurag",name:"Anurag Yadav",role:"UI/UX Designer",bio:"Shapes clear, intuitive product experiences through purposeful layouts, visual systems, and user-centered design.",image:new URL("../assets/images/team/anurag-yadav.png",import.meta.url).href}
 ];
-const teamProfile=$("#team-profile"),teamButtons=$$("[data-team]");
-let pinnedTeam=null,profileTimer=null;
-if(matchMedia("(max-width:760px)").matches)showTeam("nishant");
-function initials(name){return name.split(" ").map(p=>p[0]).join("").slice(0,2)}
-function showTeam(id){
- const member=TEAM.find(p=>p.id===id);if(!member||!teamProfile)return;
- clearTimeout(profileTimer);
- teamProfile.innerHTML=`<div class="team-photo" aria-hidden="true"><span class="team-initials">${initials(member.name)}</span></div><div class="team-profile-copy"><small>${member.role}</small><h3>${member.name}</h3><p>${member.bio}</p></div>`;
- const photo=teamProfile.querySelector(".team-photo");
- if(member.image){const img=document.createElement("img");img.src=member.image;img.alt=member.name;img.addEventListener("load",()=>photo.querySelector(".team-initials")?.remove());img.addEventListener("error",()=>img.remove());photo.prepend(img)}
- const activeButton=teamButtons.find(button=>button.dataset.team===id);
- activeButton?.closest("li")?.appendChild(teamProfile);
- teamProfile.classList.remove("exiting");teamProfile.classList.add("visible");
- teamButtons.forEach(button=>button.classList.toggle("active",button.dataset.team===id));
+const teamSection=$("#meet-team"),teamCards=$$("[data-team-card]");
+if(teamSection&&teamCards.length){
+ let teamTick=0;
+ const teamProgress=teamSection.querySelector(".team-progress span");
+ const teamCount=teamSection.querySelector(".team-progress b");
+ function teamStage(){
+  if(RM){
+   teamCards.forEach((card,i)=>{card.style.transform="";card.style.opacity=i? "0":"1";card.style.visibility=i?"hidden":"visible";card.style.pointerEvents=i?"none":"auto"});
+   teamSection.classList.add("team-flat");return;
+  }
+  const rect=teamSection.getBoundingClientRect();
+  const travel=Math.max(1,teamSection.offsetHeight-innerHeight);
+  const progress=Math.max(0,Math.min(1,-rect.top/travel));
+  const position=progress*(teamCards.length-1);
+  const active=Math.round(position);
+  teamCards.forEach((card,i)=>{
+   const distance=i-position;
+   const behind=Math.max(0,distance);
+   const passed=Math.max(0,-distance);
+   const opacity=distance>0.9?0:distance<-1.05?0:1-Math.max(0,distance-.55)*1.2;
+   const y=distance*48-passed*18;
+   const scale=1-passed*.08-behind*.035;
+   const rotation=distance*2-passed*5;
+   card.style.opacity=opacity.toFixed(3);
+   card.style.visibility=opacity<.01?"hidden":"visible";
+   card.style.transform=`translate3d(0,${y}px,0) scale(${scale}) rotate(${rotation}deg)`;
+   card.style.zIndex=String(teamCards.length-i);
+   card.style.pointerEvents=i===active?"auto":"none";
+  });
+  if(teamProgress)teamProgress.style.transform=`scaleX(${progress})`;
+  if(teamCount)teamCount.textContent=String(active+1).padStart(2,"0");
+ }
+ addEventListener("scroll",()=>{if(!teamTick)teamTick=requestAnimationFrame(()=>{teamTick=0;teamStage()})},{passive:true});
+ addEventListener("resize",teamStage);
+ teamStage();
 }
-function hideTeam(){
- clearTimeout(profileTimer);
- teamProfile?.classList.remove("visible","exiting");
- teamProfile?.classList.add("exiting");
- teamButtons.forEach(button=>button.classList.remove("active"));
-}
-teamButtons.forEach(button=>{
- button.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse"&&!matchMedia("(max-width:760px)").matches)showTeam(button.dataset.team)});
- button.closest("li")?.addEventListener("pointerleave",event=>{if(event.pointerType==="mouse"&&!matchMedia("(max-width:760px)").matches)hideTeam()});
- button.addEventListener("focus",()=>{if(!matchMedia("(max-width:760px)").matches)showTeam(button.dataset.team)});
- button.addEventListener("click",()=>{
-  pinnedTeam=null;
-  showTeam(button.dataset.team);
- });
-});
 const WA="https://wa.me/918959277086?text=";
 $("#yr").textContent=new Date().getFullYear();
 const bg=$("#bg"),lk=$("#lk");function menu(o){lk.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);document.body.classList.toggle("mo",o)}

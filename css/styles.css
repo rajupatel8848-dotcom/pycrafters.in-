@@ -122,33 +122,28 @@ header,header.s{background:#00555A;border-bottom:1px solid #ffffff22;backdrop-fi
 .logo{color:#fff}.links a{color:#fff}.links a::after{background:#ffb066}.bg span{background:#fff}
 .wb{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:99px;padding:9px 20px;font:600 14px var(--s);transition:.25s}.wb:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .wfab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:40;box-shadow:0 10px 30px #00000055;transition:.25s}.wfab:hover{transform:scale(1.08)}
-/* team */
-.tm{margin-top:40px;border-top:1px solid var(--ln);padding-top:20px;max-width:480px}
-.tm h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin-bottom:8px}
-.tm ul{list-style:none;margin:0;padding:0}.tm li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--ln);font:600 1rem var(--s)}
-.tm li span{font-size:12px;color:var(--mu);text-align:right}
-.team-layout{display:grid;grid-template-columns:1fr;gap:0;align-items:start;min-width:0;width:100%;overflow:visible}
-.tm .team-list{min-width:0}
-.team-list li{display:block;padding:0}
-.team-list button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);font:600 1rem var(--s);text-align:left;cursor:pointer;transition:color .25s}
-.team-list button span,.team-list button small{transition:color .25s,transform .25s;min-width:0}
-.team-list button span{white-space:nowrap}
-.team-list button small{font:400 12px var(--m);color:var(--mu);text-align:right}
-.team-list button:hover span,.team-list button:focus-visible span,.team-list button.active span{color:var(--o);transform:translateX(4px)}
-.team-list button:focus-visible{outline:2px solid var(--o);outline-offset:4px;border-radius:3px}
-.team-profile{position:relative;width:100%;height:0;min-height:0;display:flex;align-items:center;gap:18px;overflow:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:height .38s ease,margin .38s ease,opacity .38s ease,transform .38s ease}
-.team-profile.visible{height:188px;margin:10px 0 6px;opacity:1;transform:translateY(0);pointer-events:auto}
-.team-profile.exiting{height:0;margin:0;opacity:0;transform:translateY(-6px)}
-.team-photo{width:150px;aspect-ratio:4/5;flex:none;border-radius:16px;overflow:hidden;background:#edeae3;display:grid;place-items:center;color:var(--o);font:700 2rem var(--s)}
-.team-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.team-profile-copy{min-width:0}
-.team-profile-copy small{display:block;margin-bottom:6px;color:var(--o);font:400 11.5px var(--m);text-transform:uppercase;letter-spacing:.08em}
-.team-profile-copy h3{font-size:1.55rem;line-height:1.05;margin-bottom:8px}
-.team-profile-copy p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.55}
+/* scroll-controlled team introduction */
+.team-scroll{position:relative;height:430vh;background:#f4f1ea;overflow:clip}
+.team-sticky{position:sticky;top:0;height:100vh;min-height:620px;display:grid;grid-template-columns:minmax(180px,.65fr) minmax(520px,1.35fr) 52px;align-items:center;gap:24px;padding:52px max(24px,calc((100vw - 1180px)/2));overflow:hidden}
+.team-heading{align-self:start;padding-top:7vh}.team-heading .lab{margin-bottom:18px}.team-heading h2{font-size:clamp(2.8rem,5vw,5.5rem);line-height:.92;letter-spacing:-.055em}
+.team-card-stack{position:relative;width:min(780px,100%);height:min(620px,72vh);justify-self:center;perspective:1400px}
+.team-card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(260px,1.08fr) minmax(220px,.92fr);background:#fff;border:1px solid #ded9cf;border-radius:28px;box-shadow:0 28px 80px rgba(20,38,37,.14);overflow:hidden;transform-origin:center 70%;will-change:transform,opacity;opacity:0;visibility:hidden}
+.team-card:first-child{opacity:1;visibility:visible}
+.team-card-image{position:relative;min-height:0;background:#e8e4da;overflow:hidden}.team-card-image img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%}.team-card-image::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,rgba(0,39,42,.28));pointer-events:none}
+.team-card-image span{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--o);font:700 12px var(--m);z-index:1}
+.team-card-copy{display:flex;flex-direction:column;justify-content:flex-end;padding:44px 42px 48px}.team-card-copy small{display:block;margin-bottom:auto;padding-top:8px;color:var(--o);font:700 11px var(--m);text-transform:uppercase;letter-spacing:.12em}.team-card-copy h3{font-size:clamp(2.1rem,3.4vw,4.2rem);line-height:.98;letter-spacing:-.045em;margin:0 0 18px}.team-card-copy p{max-width:330px;color:var(--mu);font-size:14.5px;line-height:1.65;margin:0}
+.team-progress{height:280px;width:52px;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:end;color:var(--ink)}.team-progress span{width:2px;height:100%;background:var(--o);transform-origin:bottom;transform:scaleY(0)}.team-progress b{font:700 20px var(--s);margin-top:14px}.team-progress i{font:400 11px var(--m);color:var(--mu);font-style:normal}
+.team-flat{height:auto}.team-flat .team-sticky{height:auto;min-height:0;display:block}.team-flat .team-card-stack{height:auto}.team-flat .team-card{position:relative;margin-bottom:20px;opacity:1!important;visibility:visible!important}
 @media(max-width:760px){
  .cy{width:100%;min-height:1.1em;line-height:1.05;overflow:hidden}
- .team-layout{grid-template-columns:1fr;gap:0}.team-profile.visible{height:188px;animation:teamProfileIn .38s ease}.team-profile.exiting{height:0}.team-photo{width:112px}.team-list button small{max-width:128px}.team-profile-copy h3{font-size:1.35rem}
- @keyframes teamProfileIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ .team-scroll{height:390vh}
+ .team-sticky{height:100vh;min-height:560px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:12px;padding:28px 16px 20px}
+ .team-heading{align-self:start;padding-top:0}.team-heading .lab{margin-bottom:8px}.team-heading h2{font-size:clamp(2.25rem,12vw,3.6rem)}
+ .team-card-stack{width:min(430px,100%);height:min(68vh,560px)}
+ .team-card{grid-template-columns:1fr;grid-template-rows:minmax(290px,58%) 1fr;border-radius:22px}
+ .team-card-image span{width:38px;height:38px;right:12px;top:12px}
+ .team-card-copy{justify-content:center;padding:22px 24px 24px}.team-card-copy small{margin-bottom:10px;padding-top:0;font-size:9.5px}.team-card-copy h3{font-size:clamp(1.65rem,8vw,2.6rem);margin-bottom:9px}.team-card-copy p{font-size:12.5px;line-height:1.5}
+ .team-progress{position:absolute;right:10px;bottom:24px;height:130px;width:24px}.team-progress b{font-size:15px}.team-progress i{display:none}
 }
 /* faq tagline */
 .tagl{margin:44px 0 0;padding-left:18px;border-left:3px solid var(--o);font:700 clamp(1.6rem,2.8vw,2.3rem)/1.15 var(--s);letter-spacing:-.03em}.tagl em{color:var(--o)}
