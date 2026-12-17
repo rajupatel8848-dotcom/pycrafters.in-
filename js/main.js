@@ -6,6 +6,65 @@ const TEAM=[
  {id:"aditya",name:"Aditya Patel",role:"Frontend Developer",bio:"Transforms ideas into polished, responsive interfaces with an emphasis on speed and refined interaction.",image:new URL("../assets/images/team/aditya-patel.png",import.meta.url).href},
  {id:"anurag",name:"Anurag Yadav",role:"UI/UX Designer",bio:"Shapes clear, intuitive product experiences through purposeful layouts, visual systems, and user-centered design.",image:new URL("../assets/images/team/anurag-yadav.png",import.meta.url).href}
 ];
+function initPixelGame(){
+ const game=$("#pixel-game"),arena=$("#pixel-arena"),basket=$("#pixel-basket"),status=$("#pixel-status"),scoreEl=$("#pixel-score"),livesEl=$("#pixel-lives");
+ if(!game||!arena||!basket||!status||!scoreEl||!livesEl)return;
+ let score=0,lives=3,running=false,raf=0,lastTime=0,spawnAt=0,basketX=0,pixels=[],keys=new Set(),controlTimer=0;
+ const cl=(n,a,b)=>Math.max(a,Math.min(b,n));
+ function measure(){const rect=arena.getBoundingClientRect(),half=basket.offsetWidth/2;basketX=cl(basketX,half,rect.width-half);basket.style.left=basketX+"px"}
+ function setLives(){[...livesEl.children].forEach((heart,i)=>heart.classList.toggle("lost",i>=lives))}
+ function resetArena(){pixels.forEach(pixel=>pixel.el.remove());pixels=[];$$(".pixel-particle").forEach(el=>el.remove())}
+ function spawn(){
+  const el=document.createElement("span");el.className="pixel";arena.appendChild(el);
+  pixels.push({el,x:12+Math.random()*Math.max(12,arena.clientWidth-24),y:-14,vy:150+Math.random()*75+Math.min(score*3,90)});
+ }
+ function particles(x,y){
+  for(let i=0;i<7;i++){const el=document.createElement("i");el.className="pixel-particle";el.style.left=x+"px";el.style.top=y+"px";arena.appendChild(el);
+   const angle=(Math.PI*2*i)/7,speed=18+Math.random()*28;
+   let life=1;const particleRaf=requestAnimationFrame(function move(){life-=.06;el.style.transform=`translate(${Math.cos(angle)*speed*(1-life)}px,${Math.sin(angle)*speed*(1-life)+18*(1-life)}px) scale(${life})`;el.style.opacity=life;if(life>0)requestAnimationFrame(move);else el.remove()})}
+ }
+ function endGame(){
+  running=false;cancelAnimationFrame(raf);resetArena();status.classList.remove("hidden");
+  status.innerHTML=`<b>Game Over</b><span>You scored ${score} ${score===1?"pixel":"pixels"}.</span><button type="button" id="pixel-replay">Play Again</button>`;
+  status.querySelector("#pixel-replay").addEventListener("click",startGame);
+ }
+ function tick(time){
+  if(!running)return;
+  const dt=Math.min((time-lastTime)/1000||0,.032);lastTime=time;
+  const rect=arena.getBoundingClientRect(),half=basket.offsetWidth/2;
+  const direction=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0);
+  basketX=cl(basketX+direction*330*dt,half,rect.width-half);basket.style.left=basketX+"px";
+  spawnAt-=dt*1000;if(spawnAt<=0){spawn();spawnAt=Math.max(430,1250-score*18)}
+  for(let i=pixels.length-1;i>=0;i--){
+   const pixel=pixels[i];pixel.y+=pixel.vy*dt;pixel.el.style.transform=`translate(${pixel.x}px,${pixel.y}px)`;
+   const basketTop=arena.clientHeight-basket.offsetHeight-10;
+   if(pixel.y+12>=basketTop&&pixel.y<=basketTop+basket.offsetHeight&&pixel.x+12>=basketX-half&&pixel.x<=basketX+half){
+    particles(pixel.x+6,pixel.y+6);pixel.el.remove();pixels.splice(i,1);score++;scoreEl.textContent=String(score).padStart(2,"0");continue;
+   }
+   if(pixel.y>arena.clientHeight){
+    pixel.el.remove();pixels.splice(i,1);lives--;setLives();if(lives<=0){endGame();return}
+   }
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ function startGame(){
+  cancelAnimationFrame(raf);resetArena();score=0;lives=3;scoreEl.textContent="00";setLives();running=true;lastTime=performance.now();spawnAt=500;status.classList.add("hidden");measure();raf=requestAnimationFrame(tick);
+ }
+ const keyDownHandler=(event)=>{if(["ArrowLeft","ArrowRight","a","A","d","D"].includes(event.key)){event.preventDefault();keys.add(event.key.length===1?event.key.toLowerCase():event.key)}};
+ const keyUpHandler=(event)=>keys.delete(event.key.length===1?event.key.toLowerCase():event.key);
+ const moveControl=(direction)=>{
+  const rect=arena.getBoundingClientRect(),half=basket.offsetWidth/2;basketX=cl(basketX+direction*24,half,rect.width-half);basket.style.left=basketX+"px";
+ };
+ $("[data-pixel-control='-1']")?.addEventListener("pointerdown",()=>{clearInterval(controlTimer);controlTimer=setInterval(()=>moveControl(-1),30)});
+ $("[data-pixel-control='1']")?.addEventListener("pointerdown",()=>{clearInterval(controlTimer);controlTimer=setInterval(()=>moveControl(1),30)});
+ $$(".pixel-controls button").forEach(button=>{["pointerup","pointerleave","pointercancel"].forEach(type=>button.addEventListener(type,()=>clearInterval(controlTimer)))});
+ arena.addEventListener("pointermove",event=>{if(!running||event.pointerType==="mouse"&&event.buttons!==1)return;const rect=arena.getBoundingClientRect(),half=basket.offsetWidth/2;basketX=cl(event.clientX-rect.left,half,rect.width-half);basket.style.left=basketX+"px"});
+ status.querySelector("#pixel-start")?.addEventListener("click",startGame);
+ addEventListener("keydown",keyDownHandler);addEventListener("keyup",keyUpHandler);addEventListener("resize",measure);
+ measure();
+ addEventListener("pagehide",()=>{running=false;cancelAnimationFrame(raf);clearInterval(controlTimer);removeEventListener("keydown",keyDownHandler);removeEventListener("keyup",keyUpHandler);removeEventListener("resize",measure)});
+}
+initPixelGame();
 const teamSection=$("#meet-team"),teamCards=$$("[data-team-card]");
 if(teamSection&&teamCards.length){
  let teamTick=0;
