@@ -13,8 +13,10 @@ if(teamSection&&teamCards.length){
  const teamCount=teamSection.querySelector(".team-progress b");
  function teamStage(){
   if(RM){
-   teamCards.forEach((card,i)=>{card.style.transform="";card.style.opacity=i? "0":"1";card.style.visibility=i?"hidden":"visible";card.style.pointerEvents=i?"none":"auto"});
-   teamSection.classList.add("team-flat");return;
+   teamCards.forEach((card,i)=>{card.style.transform="";card.style.opacity="1";card.style.visibility="visible";card.style.position="relative";card.style.pointerEvents="auto";card.style.zIndex="";});
+   teamSection.classList.add("team-flat");
+   teamSection.style.height="auto";
+   teamProgress?.setAttribute("hidden","");return;
   }
   const rect=teamSection.getBoundingClientRect();
   const travel=Math.max(1,teamSection.offsetHeight-innerHeight);
@@ -25,17 +27,17 @@ if(teamSection&&teamCards.length){
    const distance=i-position;
    const behind=Math.max(0,distance);
    const passed=Math.max(0,-distance);
-   const opacity=distance>0.9?0:distance<-1.05?0:1-Math.max(0,distance-.55)*1.2;
+   const opacity=Math.max(0,Math.min(1,distance<0?1+distance:1-distance));
    const y=distance*48-passed*18;
    const scale=1-passed*.08-behind*.035;
    const rotation=distance*2-passed*5;
    card.style.opacity=opacity.toFixed(3);
    card.style.visibility=opacity<.01?"hidden":"visible";
    card.style.transform=`translate3d(0,${y}px,0) scale(${scale}) rotate(${rotation}deg)`;
-   card.style.zIndex=String(teamCards.length-i);
+   card.style.zIndex=String(i===active?100:50-i);
    card.style.pointerEvents=i===active?"auto":"none";
   });
-  if(teamProgress)teamProgress.style.transform=`scaleX(${progress})`;
+  if(teamProgress)teamProgress.style.transform=`scaleY(${progress})`;
   if(teamCount)teamCount.textContent=String(active+1).padStart(2,"0");
  }
  addEventListener("scroll",()=>{if(!teamTick)teamTick=requestAnimationFrame(()=>{teamTick=0;teamStage()})},{passive:true});

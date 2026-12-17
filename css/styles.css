@@ -123,7 +123,7 @@ header,header.s{background:#00555A;border-bottom:1px solid #ffffff22;backdrop-fi
 .wb{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:99px;padding:9px 20px;font:600 14px var(--s);transition:.25s}.wb:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .wfab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:40;box-shadow:0 10px 30px #00000055;transition:.25s}.wfab:hover{transform:scale(1.08)}
 /* scroll-controlled team introduction */
-.team-scroll{position:relative;height:430vh;background:#f4f1ea;overflow:clip}
+.team-scroll{position:relative;height:520vh;background:#f4f1ea;overflow:clip}
 .team-sticky{position:sticky;top:0;height:100vh;min-height:620px;display:grid;grid-template-columns:minmax(180px,.65fr) minmax(520px,1.35fr) 52px;align-items:center;gap:24px;padding:52px max(24px,calc((100vw - 1180px)/2));overflow:hidden}
 .team-heading{align-self:start;padding-top:7vh}.team-heading .lab{margin-bottom:18px}.team-heading h2{font-size:clamp(2.8rem,5vw,5.5rem);line-height:.92;letter-spacing:-.055em}
 .team-card-stack{position:relative;width:min(780px,100%);height:min(620px,72vh);justify-self:center;perspective:1400px}
@@ -136,7 +136,7 @@ header,header.s{background:#00555A;border-bottom:1px solid #ffffff22;backdrop-fi
 .team-flat{height:auto}.team-flat .team-sticky{height:auto;min-height:0;display:block}.team-flat .team-card-stack{height:auto}.team-flat .team-card{position:relative;margin-bottom:20px;opacity:1!important;visibility:visible!important}
 @media(max-width:760px){
  .cy{width:100%;min-height:1.1em;line-height:1.05;overflow:hidden}
- .team-scroll{height:390vh}
+ .team-scroll{height:470vh}
  .team-sticky{height:100vh;min-height:560px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:12px;padding:28px 16px 20px}
  .team-heading{align-self:start;padding-top:0}.team-heading .lab{margin-bottom:8px}.team-heading h2{font-size:clamp(2.25rem,12vw,3.6rem)}
  .team-card-stack{width:min(430px,100%);height:min(68vh,560px)}
