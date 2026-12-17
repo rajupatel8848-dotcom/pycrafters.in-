@@ -78,6 +78,7 @@ if(teamSection&&teamCards.length){
    teamProgress?.setAttribute("hidden","");return;
   }
   const rect=teamSection.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight){teamTick=0;return}
   const travel=Math.max(1,teamSection.offsetHeight-innerHeight);
   const progress=Math.max(0,Math.min(1,-rect.top/travel));
   const position=progress*(teamCards.length-1);
@@ -184,6 +185,8 @@ function draw(p,now){
  document.body.classList.toggle("intro-lock",!flat&&p<.9)}
 let first=true;
 function frame(now){requestAnimationFrame(frame);const dt=lastFrame?Math.min(now-lastFrame,48):16;lastFrame=now;
+ const heroRect=hero.getBoundingClientRect();
+ if(heroRect.bottom<0||heroRect.top>innerHeight){first=false;return}
  const t=target(),ease=1-Math.exp(-dt/(mobile?70:85));ps=flat?t:ps+(t-ps)*ease;if(Math.abs(t-ps)<.0004)ps=t;draw(ps,now);first=false}
 measure();addEventListener("resize",measure);requestAnimationFrame(frame);
 $$("[data-svc]").forEach(a=>{a.href=WA+encodeURIComponent("Hi Pycrafters, I’m interested in "+a.dataset.svc+".");a.target="_blank";a.rel="noopener noreferrer"});
