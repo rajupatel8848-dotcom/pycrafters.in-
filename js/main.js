@@ -190,7 +190,272 @@ function frame(now){requestAnimationFrame(frame);const dt=lastFrame?Math.min(now
  const t=target(),ease=1-Math.exp(-dt/(mobile?70:85));ps=flat?t:ps+(t-ps)*ease;if(Math.abs(t-ps)<.0004)ps=t;draw(ps,now);first=false}
 measure();addEventListener("resize",measure);requestAnimationFrame(frame);
 $$("[data-svc]").forEach(a=>{a.href=WA+encodeURIComponent("Hi Pycrafters, I’m interested in "+a.dataset.svc+".");a.target="_blank";a.rel="noopener noreferrer"});
-$$("[data-l]").forEach(b=>b.onclick=()=>{$("#dt").innerHTML=b.dataset.l;$("#dl").showModal()});
+const TERMS_HTML=`
+<p>Welcome to <strong>Pycrafters</strong>. These Terms &amp; Conditions govern your access to and use of our website, services, and digital solutions. By accessing our website or purchasing our services, you agree to comply with these terms.</p>
+<p>Please read them carefully before using our services.</p>
+<h4>1. About Pycrafters</h4>
+<p>Pycrafters is a digital solutions and technology service provider offering services such as:</p>
+<ul>
+<li>Website Design and Development</li>
+<li>AI-Powered WhatsApp Automation</li>
+<li>WhatsApp Chatbots and Business Automation</li>
+<li>Digital Marketing and Meta Ads Management</li>
+<li>Restaurant QR Code and Digital Menu Systems</li>
+<li>Business Automation and Custom Software Solutions</li>
+<li>Other IT and digital consulting services</li>
+</ul>
+<h4>2. Acceptance of Terms</h4>
+<p>By accessing our website, submitting an enquiry, or engaging our services, you acknowledge that you have read, understood, and agreed to these Terms &amp; Conditions.</p>
+<p>If you do not agree with any part of these terms, please discontinue using our website and services.</p>
+<h4>3. Services and Deliverables</h4>
+<p>Pycrafters aims to provide reliable and customized digital solutions according to each client's requirements.</p>
+<ul>
+<li>Project scope, features, timelines, and pricing will be discussed and agreed upon before starting work.</li>
+<li>Any additional features or changes outside the agreed scope may involve additional charges.</li>
+<li>Delivery timelines are estimates and may change due to technical issues, delayed client feedback, or third-party dependencies.</li>
+<li>We reserve the right to improve, modify, or discontinue any service when necessary.</li>
+</ul>
+<h4>4. Payments and Refund Policy</h4>
+<ul>
+<li>Payment terms will be communicated and agreed upon before project commencement.</li>
+<li>An advance payment may be required to begin a project.</li>
+<li>Remaining payments must be made according to the agreed payment schedule.</li>
+<li>Delayed payments may result in temporary suspension of services or project delivery.</li>
+<li>Refund eligibility will depend on the nature of the service, work completed, and the agreed project terms.</li>
+<li>Any applicable refund conditions will be communicated to the client before payment.</li>
+</ul>
+<h4>5. Client Responsibilities</h4>
+<p>Clients are responsible for:</p>
+<ul>
+<li>Providing accurate information and project requirements.</li>
+<li>Supplying necessary content, images, logos, and business details.</li>
+<li>Providing timely feedback and approvals.</li>
+<li>Ensuring that all supplied materials are legally authorized for use.</li>
+<li>Maintaining access credentials and account security.</li>
+<li>Following applicable laws and third-party platform policies.</li>
+</ul>
+<p>Pycrafters is not responsible for delays caused by incomplete information or delayed client responses.</p>
+<h4>6. Website Development and Ownership</h4>
+<ul>
+<li>Website features and functionality will be based on the agreed project scope.</li>
+<li>Ownership and transfer of source code, design files, and other deliverables will follow the terms agreed upon for the project.</li>
+<li>Third-party themes, plugins, libraries, fonts, and licensed assets remain subject to their respective licenses.</li>
+<li>Clients are responsible for renewing separately purchased domains, hosting, and other subscriptions unless otherwise agreed.</li>
+<li>We are not responsible for unauthorized modifications made by clients or third parties after project delivery.</li>
+</ul>
+<h4>7. AI and WhatsApp Automation</h4>
+<p>Our AI automation services may use third-party platforms, APIs, messaging services, and artificial intelligence technologies.</p>
+<ul>
+<li>AI-generated responses may occasionally contain inaccurate or incomplete information.</li>
+<li>Clients should review important automated communications and business workflows.</li>
+<li>Service availability may depend on third-party platforms and API providers.</li>
+<li>WhatsApp automation is subject to Meta's applicable policies and terms.</li>
+<li>Pycrafters does not guarantee uninterrupted availability of third-party services.</li>
+<li>Clients must obtain appropriate consent before sending promotional or automated messages.</li>
+</ul>
+<h4>8. Digital Marketing and Meta Ads</h4>
+<p>For advertising and digital marketing services:</p>
+<ul>
+<li>Advertising budgets are separate from Pycrafters' service charges unless otherwise agreed.</li>
+<li>Advertising results depend on several factors, including audience, competition, market conditions, and platform algorithms.</li>
+<li>We do not guarantee a specific number of leads, sales, conversions, or revenue.</li>
+<li>Clients are responsible for the accuracy and legality of their advertising content.</li>
+<li>Ad accounts remain subject to Meta's advertising policies and approval processes.</li>
+</ul>
+<h4>9. Third-Party Services</h4>
+<p>Our services may integrate with external platforms, including WhatsApp, Meta, hosting providers, payment gateways, and other software services.</p>
+<p>Pycrafters is not responsible for service interruptions, policy changes, account restrictions, or technical failures caused by these third-party providers.</p>
+<p>Clients must comply with the respective terms and policies of these platforms.</p>
+<h4>10. Intellectual Property</h4>
+<p>All original content, branding, logos, designs, and materials displayed on the Pycrafters website are protected by applicable intellectual property laws.</p>
+<p>You may not copy, reproduce, distribute, or commercially exploit our website content without prior written permission.</p>
+<p>Ownership of custom-developed project deliverables will be determined by the individual project agreement.</p>
+<h4>11. Limitation of Liability</h4>
+<p>Pycrafters will make reasonable efforts to provide quality services. However, we shall not be responsible for:</p>
+<ul>
+<li>Indirect or consequential business losses.</li>
+<li>Losses resulting from third-party service interruptions.</li>
+<li>Unauthorized access caused by compromised client credentials.</li>
+<li>Errors arising from inaccurate information supplied by clients.</li>
+<li>Business decisions made solely on the basis of AI-generated information.</li>
+</ul>
+<p>Nothing in these terms excludes liability that cannot legally be excluded under applicable law.</p>
+<h4>12. Confidentiality</h4>
+<p>We respect the confidentiality of client information and business data.</p>
+<p>We will take reasonable measures to protect information shared with us during projects. However, clients should avoid sharing unnecessary sensitive information and must use secure methods for sharing account credentials.</p>
+<h4>13. Privacy Policy</h4>
+<p>Your use of our website and services is also governed by our Privacy Policy, which explains how we collect, use, store, and protect personal information.</p>
+<p>Please review our Privacy Policy for further details.</p>
+<h4>14. Termination of Services</h4>
+<p>Pycrafters reserves the right to suspend or terminate services if:</p>
+<ul>
+<li>A client violates these Terms &amp; Conditions.</li>
+<li>A client engages in unlawful activities.</li>
+<li>Payments remain outstanding.</li>
+<li>A client misuses our services or third-party platforms.</li>
+</ul>
+<p>Any outstanding payments and applicable contractual obligations will remain enforceable after termination.</p>
+<h4>15. Changes to These Terms</h4>
+<p>Pycrafters may update these Terms &amp; Conditions from time to time.</p>
+<p>Any updated version will be published on this page with a revised Last Updated date. Continued use of our website after changes take effect constitutes acceptance where legally applicable.</p>
+<h4>16. Governing Law and Jurisdiction</h4>
+<p>These Terms &amp; Conditions shall be governed by the laws of India.</p>
+<p>Any disputes arising in connection with these terms shall be subject to the jurisdiction of the competent courts in Jabalpur, Madhya Pradesh, India, subject to applicable law.</p>
+<h4>17. Contact Us</h4>
+<p>If you have any questions regarding these Terms &amp; Conditions, please contact us.</p>
+<p><strong>Company:</strong> Pycrafters<br><strong>Email:</strong> <a href="mailto:pycraftersofficial@gmail.com">pycraftersofficial@gmail.com</a><br><strong>Location:</strong> Jabalpur, Madhya Pradesh, India</p>
+<p>Thank you for choosing Pycrafters.</p>
+<p><strong>Let's Build Something Smarter Together.</strong></p>`;
+
+const PRIVACY_HTML=`
+<p>At <strong>Pycrafters</strong>, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect information when you visit our website, contact us, or use our digital services.</p>
+<p>By accessing our website or using our services, you acknowledge the practices described in this Privacy Policy.</p>
+<h4>1. Information We Collect</h4>
+<p>We may collect the following types of information:</p>
+<p><strong>Personal Information</strong></p>
+<ul>
+<li>Full name</li>
+<li>Email address</li>
+<li>Phone number</li>
+<li>Business or company name</li>
+<li>Contact details and enquiry information</li>
+</ul>
+<p><strong>Technical Information</strong></p>
+<ul>
+<li>IP address</li>
+<li>Browser type and device information</li>
+<li>Website usage and interaction data</li>
+<li>Cookies and analytics information</li>
+</ul>
+<p><strong>Business Information</strong></p>
+<ul>
+<li>Project requirements</li>
+<li>Website and automation preferences</li>
+<li>Business details shared during consultations</li>
+<li>Information necessary to deliver our services</li>
+</ul>
+<h4>2. How We Use Your Information</h4>
+<p>Pycrafters may use collected information for the following purposes:</p>
+<ul>
+<li>To respond to enquiries and customer requests.</li>
+<li>To provide website development and digital services.</li>
+<li>To set up and manage AI-powered WhatsApp automation.</li>
+<li>To communicate project updates and service information.</li>
+<li>To improve our website, products, and customer experience.</li>
+<li>To provide customer support and technical assistance.</li>
+<li>To send promotional updates where permitted and with appropriate consent.</li>
+<li>To maintain business records and meet legal obligations.</li>
+</ul>
+<h4>3. WhatsApp and AI Automation Privacy</h4>
+<p>Pycrafters provides WhatsApp automation and AI chatbot solutions for businesses.</p>
+<p>When customers interact with these systems:</p>
+<ul>
+<li>Messages and information may be processed to respond to customer enquiries.</li>
+<li>Automated systems may process names, phone numbers, appointment details, and other information shared by users.</li>
+<li>AI technologies may be used to generate automated responses.</li>
+<li>Depending on the service configuration, information may be processed through third-party APIs and technology providers.</li>
+<li>Clients using our automation services are responsible for providing appropriate privacy notices and obtaining necessary permissions from their customers.</li>
+</ul>
+<p>Pycrafters does not intentionally use customer conversations for unrelated purposes.</p>
+<h4>4. Sharing of Information</h4>
+<p>We do not sell personal information to third parties.</p>
+<p>However, information may be shared with trusted service providers when necessary to operate our services, including:</p>
+<ul>
+<li>Website hosting providers.</li>
+<li>WhatsApp and Meta platforms.</li>
+<li>AI and API service providers.</li>
+<li>Analytics and technical service providers.</li>
+<li>Payment processing providers.</li>
+</ul>
+<p>Information may also be disclosed when required by applicable law or a valid legal request.</p>
+<h4>5. Cookies and Tracking Technologies</h4>
+<p>Our website may use cookies and similar technologies to:</p>
+<ul>
+<li>Improve website functionality.</li>
+<li>Understand visitor behaviour.</li>
+<li>Analyse website traffic.</li>
+<li>Remember user preferences.</li>
+<li>Improve marketing and website performance.</li>
+</ul>
+<p>You can manage or disable cookies through your browser settings. Some website features may not function properly if cookies are disabled.</p>
+<h4>6. Data Security</h4>
+<p>We take reasonable technical and organizational measures to protect personal information against unauthorized access, disclosure, alteration, or misuse.</p>
+<p>However, no online system or electronic data transmission can be guaranteed to be completely secure.</p>
+<h4>7. Data Retention</h4>
+<p>We retain personal information only for as long as reasonably necessary to:</p>
+<ul>
+<li>Provide our services.</li>
+<li>Maintain business and project records.</li>
+<li>Resolve disputes.</li>
+<li>Meet legal and regulatory requirements.</li>
+</ul>
+<p>When information is no longer required, we take reasonable steps to delete or securely dispose of it, subject to applicable legal obligations.</p>
+<h4>8. Your Privacy Rights</h4>
+<p>Subject to applicable laws, you may have the right to:</p>
+<ul>
+<li>Request access to your personal information.</li>
+<li>Request correction of inaccurate information.</li>
+<li>Request deletion of personal information where legally applicable.</li>
+<li>Withdraw consent for certain data-processing activities.</li>
+<li>Opt out of promotional communications.</li>
+<li>Raise concerns about how your information is handled.</li>
+</ul>
+<p>To exercise these rights, contact us using the details provided below.</p>
+<h4>9. Third-Party Websites and Services</h4>
+<p>Our website and services may contain links or integrations with third-party platforms, including WhatsApp, Instagram, Facebook, and other external services.</p>
+<p>These platforms operate under their own privacy policies and terms. Pycrafters is not responsible for the privacy practices of external websites or services.</p>
+<p>We encourage users to review their respective privacy policies.</p>
+<h4>10. Children's Privacy</h4>
+<p>Our website and services are intended for general business and professional use. We do not knowingly collect personal information from children without appropriate authorization or consent where required by applicable law.</p>
+<p>If you believe a child has provided personal information to us improperly, please contact us.</p>
+<h4>11. Changes to This Privacy Policy</h4>
+<p>Pycrafters may update this Privacy Policy from time to time to reflect changes in our services, technology, or legal requirements.</p>
+<p>Any updates will be published on this page along with a revised Last Updated date.</p>
+<h4>12. Contact Information</h4>
+<p>If you have questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+<p><strong>Company:</strong> Pycrafters<br><strong>Email:</strong> <a href="mailto:pycraftersofficial@gmail.com">pycraftersofficial@gmail.com</a><br><strong>Location:</strong> Jabalpur, Madhya Pradesh, India</p>
+<p>We value your trust and are committed to protecting your privacy.</p>
+<p><strong>Pycrafters – Building Smarter Digital Experiences.</strong></p>`;
+
+$$("[data-l]").forEach(b=>b.onclick=()=>{
+ $("#dt").innerHTML=b.dataset.l;
+ $("#db").innerHTML=b.dataset.l==="Terms & Conditions"
+  ?TERMS_HTML
+  :b.dataset.l==="Privacy Policy"
+   ?PRIVACY_HTML
+   :'<p class="mu">Placeholder — replace with your reviewed legal text before launch.</p>';
+ $("#dl").showModal();
+});
+function closeDemo(){
+ const dialog=$("#vd"),video=$("#demo-video");
+ if(video){video.pause();video.currentTime=0}
+ if(dialog?.open)dialog.close();
+}
+$$("[data-demo]").forEach(button=>button.addEventListener("click",()=>{
+ const demoName=button.dataset.demo;
+ const video=$("#demo-video");
+ const source=video.querySelector("source");
+ const demoSources={
+  "Website Development":"assets/pycrafters_website_demo_25s.mp4",
+  "WhatsApp Automation":"assets/pycrafters_whatsapp_bot_demo_25s.mp4",
+  "WhatsApp Broadcasting":"assets/pycrafters_whatsapp_broadcast_demo_25s.mp4",
+  "Restaurant QR Menu System":"assets/restaurant-qr-menu-demo.mp4"
+ };
+ source.src=demoSources[demoName]||demoSources["Website Development"];
+ video.load();
+ $("#vd-title").textContent=demoName+" Demo";
+ $("#vd").showModal();
+ video.play().catch(()=>{});
+}));
+$("#vd")?.addEventListener("close",()=>{
+ const video=$("#demo-video");
+ if(video){video.pause();video.currentTime=0}
+});
+$(".video-close")?.addEventListener("click",closeDemo);
+$("#vd")?.addEventListener("cancel",event=>{
+ event.preventDefault();
+ closeDemo();
+});
 function stage(){
  const L=$$(".pj").filter(x=>!x.hidden),trk=$("#trk"),n=L.length;$("#cn").textContent=String(n).padStart(2,"0");
  if(!n)return;
