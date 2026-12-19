@@ -436,10 +436,10 @@ $$("[data-demo]").forEach(button=>button.addEventListener("click",()=>{
  const video=$("#demo-video");
  const source=video.querySelector("source");
  const demoSources={
-  "Website Development":"assets/pycrafters_website_demo_25s.mp4",
-  "WhatsApp Automation":"assets/pycrafters_whatsapp_bot_demo_25s.mp4",
-  "WhatsApp Broadcasting":"assets/pycrafters_whatsapp_broadcast_demo_25s.mp4",
-  "Restaurant QR Menu System":"assets/restaurant-qr-menu-demo.mp4"
+  "Website Development":new URL("../assets/pycrafters_website_demo_25s.mp4",import.meta.url).href,
+  "WhatsApp Automation":new URL("../assets/pycrafters_whatsapp_bot_demo_25s.mp4",import.meta.url).href,
+  "WhatsApp Broadcasting":new URL("../assets/pycrafters_whatsapp_broadcast_demo_25s.mp4",import.meta.url).href,
+  "Restaurant QR Menu System":new URL("../assets/restaurant-qr-menu-demo.mp4",import.meta.url).href
  };
  source.src=demoSources[demoName]||demoSources["Website Development"];
  video.load();
